@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* NeuroCode Visualizer - Neon/Cyberpunk Design System */
+
+@layer base {
+  :root {
+    --background: 240 15% 3%;
+    --foreground: 180 100% 95%;
+
+    --card: 240 20% 6%;
+    --card-foreground: 180 100% 95%;
+
+    --popover: 240 20% 8%;
+    --popover-foreground: 180 100% 95%;
+
+    --primary: 280 100% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 15% 15%;
+    --muted-foreground: 220 15% 60%;
+
+    --accent: 320 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 280 50% 25%;
+    --input: 240 20% 12%;
+    --ring: 280 100% 65%;
+
+    --radius: 0.75rem;
+
+    /* Neon glow colors */
+    --neon-cyan: 180 100% 50%;
+    --neon-magenta: 320 100% 60%;
+    --neon-purple: 280 100% 65%;
+    --neon-blue: 220 100% 60%;
+    --neon-green: 150 100% 50%;
+    --neon-yellow: 50 100% 55%;
+    --neon-orange: 25 100% 55%;
+
+    /* Node type colors */
+    --node-component: 200 100% 60%;
+    --node-page: 280 100% 65%;
+    --node-api: 50 100% 55%;
+    --node-utility: 150 100% 50%;
+    --node-hook: 320 100% 60%;
+
+    /* Gradients */
+    --gradient-cyber: linear-gradient(135deg, hsl(280 100% 65%) 0%, hsl(320 100% 60%) 50%, hsl(200 100% 60%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(240 15% 3%) 0%, hsl(240 20% 8%) 100%);
+
+    /* Shadows/Glows */
+    --glow-primary: 0 0 20px hsl(280 100% 65% / 0.5);
+    --glow-secondary: 0 0 20px hsl(200 100% 50% / 0.5);
+    --glow-accent: 0 0 20px hsl(320 100% 60% / 0.5);
+
+    --sidebar-background: 240 20% 5%;
+    --sidebar-foreground: 180 100% 95%;
+    --sidebar-primary: 280 100% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 20% 12%;
+    --sidebar-accent-foreground: 180 100% 95%;
+    --sidebar-border: 280 50% 20%;
+    --sidebar-ring: 280 100% 65%;
+  }
+
+  .dark {
+    --background: 240 15% 3%;
+    --foreground: 180 100% 95%;
+
+    --card: 240 20% 6%;
+    --card-foreground: 180 100% 95%;
+
+    --popover: 240 20% 8%;
+    --popover-foreground: 180 100% 95%;
+
+    --primary: 280 100% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 15% 15%;
+    --muted-foreground: 220 15% 60%;
+
+    --accent: 320 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 280 50% 25%;
+    --input: 240 20% 12%;
+    --ring: 280 100% 65%;
+
+    --sidebar-background: 240 20% 5%;
+    --sidebar-foreground: 180 100% 95%;
+    --sidebar-primary: 280 100% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 20% 12%;
+    --sidebar-accent-foreground: 180 100% 95%;
+    --sidebar-border: 280 50% 20%;
+    --sidebar-ring: 280 100% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+@layer utilities {
+  .neon-glow {
+    box-shadow: 
+      0 0 5px hsl(var(--primary)),
+      0 0 20px hsl(var(--primary) / 0.5),
+      0 0 40px hsl(var(--primary) / 0.3);
+  }
+
+  .neon-glow-cyan {
+    box-shadow: 
+      0 0 5px hsl(var(--neon-cyan)),
+      0 0 20px hsl(var(--neon-cyan) / 0.5),
+      0 0 40px hsl(var(--neon-cyan) / 0.3);
+  }
+
+  .neon-glow-magenta {
+    box-shadow: 
+      0 0 5px hsl(var(--neon-magenta)),
+      0 0 20px hsl(var(--neon-magenta) / 0.5),
+      0 0 40px hsl(var(--neon-magenta) / 0.3);
+  }
+
+  .neon-text {
+    text-shadow: 
+      0 0 10px hsl(var(--primary)),
+      0 0 20px hsl(var(--primary) / 0.8),
+      0 0 40px hsl(var(--primary) / 0.5);
+  }
+
+  .neon-text-cyan {
+    text-shadow: 
+      0 0 10px hsl(var(--neon-cyan)),
+      0 0 20px hsl(var(--neon-cyan) / 0.8),
+      0 0 40px hsl(var(--neon-cyan) / 0.5);
+  }
+
+  .cyber-grid {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: var(--gradient-cyber);
+    border-radius: inherit;
+    mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+  }
+
+  .pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+}
